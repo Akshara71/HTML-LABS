@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List – Bootstrap Dynamic</title>
+
+    <!-- Bootstrap CDN -->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+    >
+
+    <style>
+        body {
+            background: #f6f3ff;
+            font-family: "Poppins", sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #6a5acd;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 18px;
+            transition: 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .price {
+            color: #6a5acd;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 Cute Dynamic Book Store</h1>
+
+    <div class="container">
+        <div class="row" id="bookContainer">
+            <!-- Books will appear here -->
+        </div>
+    </div>
+
+<script>
+    const books = [
+        { title: "The Moon Garden", author: "S. Rivera", price: "₹399" },
+        { title: "Digital Dreams", author: "K. Mehta", price: "₹249" },
+        { title: "Whispers of Code", author: "A. Rao", price: "₹299" },
+        { title: "Starlight Notes", author: "L. Roy", price: "₹349" },
+        { title: "Soft Heart Logic", author: "D. Sharma", price: "₹199" }
+    ];
+
+    function displayBooks() {
+        const container = document.getElementById("bookContainer");
+
+        books.forEach(book => {
+            const col = document.createElement("div");
+            col.className = "col-md-4 col-sm-6 mb-4";
+
+            col.innerHTML = `
+                <div class="book-card">
+                    <h4>${book.title}</h4>
+                    <p>by ${book.author}</p>
+                    <p class="price">Price: ${book.price}</p>
+                </div>
+            `;
+
+            container.appendChild(col);
+        });
+    }
+
+    displayBooks();
+</script>
+
+</body>
+</html>

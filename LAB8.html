@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 8 - Product Showcase</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f7f3ff;
+            font-family: "Poppins", sans-serif;
+        }
+
+        header {
+            background: linear-gradient(120deg, #a66bff, #ff6bd8);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 12px;
+            color: #333;
+            text-align: center;
+        }
+
+        .desc {
+            text-align: center;
+            margin-top: 6px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .price {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #a66bff;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            margin: 15px auto 0;
+            padding: 10px 20px;
+            background: #a66bff;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #8a4de8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>Product Showcase</header>
+
+    <div class="container">
+
+        <!-- Product 1 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97" alt="Smartphone">
+            <div class="title">Smartphone</div>
+            <div class="desc">Power that fits in your palms, style that turns turns every heads towards you.</div>
+            <div class="price">₹22,999</div>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Mini-Camera">
+            <div class="title">Mini-Camera</div>
+            <div class="desc">Shoots the memorable and unforgettable moments in your life.</div>
+            <div class="price">₹599</div>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Sneakers">
+            <div class="title">Trendy Sneakers</div>
+            <div class="desc">Comfortable shoes with a stylish look.</div>
+            <div class="price">₹1,199</div>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad" alt="Perfume">
+            <div class="title">Luxury Perfume</div>
+            <div class="desc">Fresh fragrance for all-day confidence.</div>
+            <div class="price">₹899</div>
+            <a href="#" class="btn">Buy Now</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

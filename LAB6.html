@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conditional Greeting</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            background: #f6f3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            max-width: 450px;
+            width: 100%;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            text-align: center;
+            animation: fadeIn 1.2s ease;
+        }
+
+        h1 {
+            color: #6a5acd;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s ease;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            border-color: #6a5acd;
+            box-shadow: 0 0 8px rgba(106, 90, 205, 0.3);
+        }
+
+        button {
+            margin-top: 22px;
+            width: 100%;
+            padding: 12px;
+            background: #6a5acd;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .greeting-box {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 15px;
+            background: #f4f0ff;
+            border-left: 6px solid #6a5acd;
+            font-size: 18px;
+            font-weight: 500;
+            display: none;
+            animation: slideUp 0.7s ease forwards;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Get Your Cute Greeting 💜</h1>
+
+    <label>Your Name</label>
+    <input type="text" id="username" placeholder="Enter your name">
+
+    <label>Your Mood</label>
+    <select id="mood">
+        <option value="">Choose one</option>
+        <option value="happy">Happy</option>
+        <option value="sad">Sad</option>
+        <option value="tired">Tired</option>
+        <option value="excited">Excited</option>
+        <option value="angry">Angry</option>
+    </select>
+
+    <button onclick="showGreeting()">Show Greeting</button>
+
+    <div class="greeting-box" id="greetingBox"></div>
+</div>
+
+
+<script>
+function showGreeting() {
+    const name = document.getElementById("username").value.trim();
+    const mood = document.getElementById("mood").value;
+    const output = document.getElementById("greetingBox");
+
+    if (name === "" || mood === "") {
+        output.style.display = "block";
+        output.innerHTML = "Please fill all the fields!";
+        return;
+    }
+
+    const hour = new Date().getHours();
+    let timeGreeting = "";
+
+    if (hour < 12) timeGreeting = "Good morning";
+    else if (hour < 18) timeGreeting = "Good afternoon";
+    else timeGreeting = "Good evening";
+
+    let moodMessage = "";
+
+    if (mood === "happy") moodMessage = "Your smile is literally sunshine, keep glowing!";
+    else if (mood === "sad") moodMessage = "Take a breath… better days are already on the way.";
+    else if (mood === "tired") moodMessage = "Rest your circuits, superstar. You earned it.";
+    else if (mood === "excited") moodMessage = "Energy levels detected: MAXIMUM! Keep it rolling!";
+    else if (mood === "angry") moodMessage = "Smash the throne queen 😤";
+
+    output.style.display = "block";
+    output.innerHTML = ${timeGreeting}, ${name}! 💜<br>${moodMessage};
+}
+</script>
+
+</body>
+</html>
